@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swollen</title>
+    <style>
+        body {
+            background-color: #ffdae0; /* Baby Pink */
+            color: #2c2a29;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+        
+        /* Flex wrapper to keep the poem on the left and the cherries safely on the right side */
+        .page-layout {
+            display: flex;
+            align-items: flex-end;
+            gap: 40px;
+            max-width: 750px;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: left;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #4a4744;
+            border-bottom: 1px solid #e8b9c3;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 15px;
+            margin: 0 0 16px 0;
+            white-space: pre-line;
+        }
+        .stanza {
+            margin-bottom: 24px;
+        }
+        .author {
+            margin-top: 40px;
+            font-size: 15px;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Fixed container that holds the high-accuracy cherries perfectly inside the layout bounds */
+        .cherry-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            padding-bottom: 10px;
+        }
+
+        /* High-Accuracy Micro-Grid CSS Cherries */
+        /* Built inside a centralized, safe coordinate boundary using 2px virtual cubes */
+        .pixel-cherries {
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            box-shadow:
+                /* --- CONNECTED GREEN BRANCH & LEAF --- */
+                /* Main Joint */
+                32px -30px #5c832f, 34px -30px #5c832f,
+                /* Left Stem Arching Down */
+                30px -28px #5c832f, 28px -26px #5c832f, 26px -24px #5c832f, 24px -22px #5c832f,
+                22px -20px #5c832f, 20px -18px #5c832f, 18px -16px #5c832f, 16px -14px #5c832f,
+                14px -12px #5c832f, 12px -10px #5c832f, 12px -8px #5c832f, 12px -6px #5c832f,
+                /* Right Stem Arching Down */
+                36px -28px #5c832f, 38px -26px #5c832f, 40px -24px #5c832f, 42px -22px #5c832f,
+                44px -20px #5c832f, 46px -18px #5c832f, 48px -16px #5c832f, 50px -14px #5c832f,
+                52px -12px #5c832f, 54px -10px #5c832f, 54px -8px #5c832f, 54px -6px #5c832f,
+                /* Small Attached Leaf */
+                36px -32px #7fa941, 38px -34px #7fa941, 40px -34px #5c832f, 42px -34px #5c832f,
+                38px -32px #7fa941, 40px -32px #7fa941, 42px -32px #5c832f, 44px -32px #5c832f,
+                42px -30px #5c832f, 44px -30px #5c832f,
+
+                /* --- LEFT CHERRY (Smooth Crimson & Gloss Shading) --- */
+                /* Top indent */
+                10px -4px #4a0d16, 12px -4px #4a0d16, 14px -4px #4a0d16,
+                /* Upper Rounding */
+                6px -2px #c1121f, 8px -2px #c1121f, 10px -2px #780000, 12px -2px #4a0d16, 14px -2px #780000, 16px -2px #c1121f, 18px -2px #c1121f,
+                4px 0px #c1121f, 6px 0px #ff4d6d, 8px 0px #ff4d6d, 10px 0px #c1121f, 12px 0px #c1121f, 14px 0px #c1121f, 16px 0px #c1121f, 18px 0px #c1121f, 20px 0px #c1121f,
+                /* Body & Real Highlight Cubes */
+                2px 2px #c1121f, 4px 2px #ffffff, 6px 2px #ffffff, 8px 2px #ff4d6d, 10px 2px #c1121f, 12px 2px #c1121f, 14px 2px #c1121f, 16px 2px #c1121f, 18px 2px #c1121f, 22px 2px #c1121f,
+                2px 4px #c1121f, 4px 4px #ffffff, 6px 4px #ff4d6d, 8px 4px #c1121f, 10px 4px #c1121f, 12px 4px #c1121f, 14px 4px #c1121f, 16px 4px #c1121f, 18px 4px #c1121f, 22px 4px #c1121f,
+                0px 6px #c1121f, 2px 6px #c1121f, 4px 6px #ff4d6d, 6px 6px #c1121f, 10px 6px #c1121f, 12px 6px #c1121f, 14px 6px #c1121f, 16px 6px #c1121f, 18px 6px #c1121f, 22px 6px #780000, 24px 6px #780000,
+                0px 8px #c1121f, 2px 8px #c1121f, 4px 8px #c1121f, 6px 8px #c1121f, 10px 8px #c1121f, 12px 8px #c1121f, 14px 8px #c1121f, 16px 8px #c1121f, 18px 8px #780000, 22px 8px #780000, 24px 8px #780000,
+                0px 10px #780000, 2px 10px #c1121f, 4px 10px #c1121f, 6px 10px #c1121f, 10px 10px #c1121f, 12px 10px #c1121f, 14px 10px #c1121f, 16px 10px #780000, 18px 10px #780000, 22px 10px #780000,
+                /* Bottom Curve Deepening */
+                2px 12px #780000, 4px 12px #780000, 6px 12px #780000, 10px 12px #780000, 12px 12px #780000, 14px 12px #780000, 16px 12px #780000, 18px 12px #780000, 20px 12px #780000,
+                4px 14px #780000, 6px 14px #780000, 10px 14px #780000, 12px 14px #780000, 14px 14px #780000, 16px 14px #780000, 18px 14px #780000,
+                8px 16px #780000, 10px 16px #780000, 12px 16px #780000, 14px 16px #780000,
+
+                /* --- RIGHT CHERRY (Smooth Crimson & Gloss Shading) --- */
+                /* Top indent */
+                52px -4px #4a0d16, 54px -4px #4a0d16, 56px -4px #4a0d16,
+                /* Upper Rounding */
+                48px -2px #c1121f, 50px -2px #c1121f, 52px -2px #780000, 54px -2px #4a0d16, 56px -2px #780000, 58px -2px #c1121f, 60px -2px #c1121f,
+                46px 0px #c1121f, 48px 0px #ff4d6d, 50px 0px #ff4d6d, 52px 0px #c1121f, 54px 0px #c1121f, 56px 0px #c1121f, 58px 0px #c1121f, 60px 0px #c1121f, 62px 0px #c1121f,
+                /* Body & Real Highlight Cubes */
+                44px 2px #c1121f, 46px 2px #ffffff, 48px 2px #ffffff, 50px 2px #ff4d6d, 52px 2px #c1121f, 54px 2px #c1121f, 56px 2px #c1121f, 58px 2px #c1121f, 60px 2px #c1121f, 64px 2px #c1121f,
+                44px 4px #c1121f, 46px 4px #ffffff, 48px 4px #ff4d6d, 50px 4px #c1121f, 54px 4px #c1121f, 56px 4px #c1121f, 58px 4px #c1121f, 60px 4px #c1121f, 62px 4px #c1121f, 64px 4px #c1121f,
+                42px 6px #c1121f, 44px 6px #c1121f, 46px 6px #ff4d6d, 48px 6px #c1121f, 52px 6px #c1121f, 54px 6px #c1121f, 56px 6px #c1121f, 58px 6px #c1121f, 60px 6px #c1121f, 64px 6px #780000, 66px 6px #780000,
+                42px 8px #c1121f, 44px 8px #c1121f, 46px 8px #c1121f, 48px 8px #c1121f, 52px 8px #c1121f, 54px 8px #c1121f, 56px 8px #c1121f, 58px 8px #c1121f, 60px 8px #780000, 64px 8px #780000, 66px 8px #780000,
+                42px 10px #780000, 44px 10px #c1121f, 46px 10px #c1121f, 48px 10px #c1121f, 52px 10px #c1121f, 54px 10px #c1121f, 56px 10px #c1121f, 58px 10px #780000, 60px 10px #780000, 64px 10px #780000,
+                /* Bottom Curve Deepening */
+                44px 12px #780000, 46px 12px #780000, 48px 12px #780000, 52px 12px #780000, 54px 12px #780000, 56px 12px #780000, 58px 12px #780000, 60px 12px #780000, 62px 12px #780000,
+                46px 14px #780000, 48px 14px #780000, 52px 14px #780000, 54px 14px #780000, 56px 14px #780000, 58px 14px #780000, 60px 14px #780000,
+                50px 16px #780000, 52px 16px #780000, 54px 16px #780000, 56px 16px #780000;
+        }
+
+        /* Mobile Layout Configuration: Pushes the cherries safely below the text if the screen window is narrow */
+        @media (max-width: 650px) {
+            .page-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .cherry-container {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-layout">
+        <div class="container">
+            <h1>Swollen</h1>
+            
+            <div class="stanza">
+                <p>Live in denial.
+                Because that's how it is right?
+                If you pretend hard enough, it doesn't exist.
+                If you pretend hard and you do it right, it goes away. Right?</p>
+            </div>
+
+            <div class="stanza">
+                <p>Tell me I'm not crazy. Tell me I'm not spiralling. Tell me my mind isn't numb.
+                Tell my dry tears that they didn't fall.
+                Tell me I'm living. Tell me I'm not falling.
+                Tell me everything.
+                Everything I've ever wanted to hear.
+                Tell me. Just. Tell me.</p>
+            </div>
+
+            <div class="stanza">
+                <p>You think this doesn't scare me?
+                I'm terrified.</p>
+            </div>
+
+            <div class="stanza">
+                <p>I hear just fine but I'm better off uninformed.
+                I see just fine but I'm better off blindfolded.
+                I speak just fine but I'm better off alone.
+                For I don't feel. I don't know what numb is anymore.
+                I don't know what glee is anymore.
+                For I am cursed to be stuck in the middle of it all.</p>
+            </div>
+
+            <div class="stanza">
+                <p>Meddlesome. My mind is, with my thoughts.
+                Horses.
+                I wish I could manipulate.
+                Chaotic.
+                Sounds about right.</p>
+            </div>
+
+            <div class="author">
+                <p>— Sharafia</p>
+            </div>
+        </div>
+
+        <div class="cherry-container">
+            <div class="pixel-cherries"></div>
+        </div>
+    </div>
+
+</body>
+</html>
